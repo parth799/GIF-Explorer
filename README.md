@@ -31,7 +31,7 @@ A lightweight web application for searching and browsing GIFs, built with Next.j
 
 1. Clone the repository:
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/parth799/GIF-Explorer.git
    cd gif-explorer
    ```
 
@@ -80,7 +80,3 @@ src/
 ## API Configuration
 
 The app uses the Giphy API with a public beta key. For production use, replace the API key in `src/lib/config.ts` with your own key from [Giphy Developers](https://developers.giphy.com/).
-
-## License
-
-MIT
