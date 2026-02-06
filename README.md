@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GIF Explorer
+
+A lightweight web application for searching and browsing GIFs, built with Next.js, React, and TypeScript.
+
+## Features
+
+- **Search GIFs**: Type a keyword and press Enter or click the search button to find GIFs
+- **Trending GIFs**: View trending GIFs on the homepage
+- **Grid Layout**: Responsive grid display of GIF results
+- **Detail View**: Click any GIF to view a larger version in a modal
+- **Loading States**: Visual feedback while fetching results
+- **Empty State**: Friendly message when no results are found
+- **Keyboard Navigation**: Press Escape to close the modal
+
+## Tech Stack
+
+- **Framework**: Next.js 15 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS + Custom CSS
+- **API**: Giphy API
+- **Font**: Inter (Google Fonts)
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+ installed
+- npm or yarn package manager
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   cd gif-explorer
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Run the development server:
+   ```bash
+   npm run dev
+   ```
+
+4. Open [http://localhost:3000](http://localhost:3000) in your browser
+
+### Build for Production
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+├── app/
+│   ├── globals.css      # Global styles
+│   ├── layout.tsx       # Root layout
+│   └── page.tsx         # Home page
+├── components/
+│   ├── EmptyState.tsx   # No results component
+│   ├── GifCard.tsx      # Individual GIF card
+│   ├── GifGrid.tsx      # Grid layout for GIFs
+│   ├── GifModal.tsx     # Modal for GIF detail view
+│   ├── LoadingSpinner.tsx # Loading indicator
+│   └── SearchBar.tsx    # Search input component
+├── lib/
+│   └── config.ts        # API configuration
+├── services/
+│   └── gifService.ts    # Giphy API service
+└── types/
+    └── gif.ts           # TypeScript interfaces
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## API Configuration
 
-## Learn More
+The app uses the Giphy API with a public beta key. For production use, replace the API key in `src/lib/config.ts` with your own key from [Giphy Developers](https://developers.giphy.com/).
 
-To learn more about Next.js, take a look at the following resources:
+## License
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
