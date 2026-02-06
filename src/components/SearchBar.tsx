@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, KeyboardEvent } from "react";
+import { useState, useEffect, useRef, KeyboardEvent } from "react";
 
 interface SearchBarProps {
   onSearch: (query: string) => void;
@@ -9,10 +9,42 @@ interface SearchBarProps {
 
 export default function SearchBar({ onSearch, isLoading }: SearchBarProps) {
   const [query, setQuery] = useState("");
+  const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const lastSearchedQuery = useRef<string>("");
+
+  // Debounced search - triggers 500ms after user stops typing
+  useEffect(() => {
+    // Clear any existing timer
+    if (debounceTimerRef.current) {
+      clearTimeout(debounceTimerRef.current);
+    }
+
+    // Only search if query is different from last searched query
+    const trimmedQuery = query.trim();
+    if (trimmedQuery && trimmedQuery !== lastSearchedQuery.current) {
+      debounceTimerRef.current = setTimeout(() => {
+        lastSearchedQuery.current = trimmedQuery;
+        onSearch(trimmedQuery);
+      }, 500);
+    }
+
+    // Cleanup on unmount or when query changes
+    return () => {
+      if (debounceTimerRef.current) {
+        clearTimeout(debounceTimerRef.current);
+      }
+    };
+  }, [query, onSearch]);
 
   const handleSearch = () => {
-    if (query.trim()) {
-      onSearch(query.trim());
+    const trimmedQuery = query.trim();
+    if (trimmedQuery) {
+      // Clear debounce timer since we're searching immediately
+      if (debounceTimerRef.current) {
+        clearTimeout(debounceTimerRef.current);
+      }
+      lastSearchedQuery.current = trimmedQuery;
+      onSearch(trimmedQuery);
     }
   };
 
